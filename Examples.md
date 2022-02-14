@@ -12,7 +12,7 @@ parameter name: :coin, in: :query, schema: { type: string }
 ```ruby
 parameter name: :coin, in: :query, type: :string, enum: ['penny', 'nickel', 'dime', 'quarter']
 ```
-# Documenting a nullable query parameter with a list of allowed values
+# Documenting a nullable enum parameter
 ```ruby
 parameter(
   name: :coin,
