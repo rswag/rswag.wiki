@@ -16,7 +16,11 @@ parameter name: :coin, in: :query, type: :string, enum: ['penny', 'nickel', 'dim
 ```ruby
 parameter(
   name: :coin,
-  in: :query,type: :string, enum: ['penny', 'nickel', 'dime', 'quarter']
+  in: :query,
+  type: :string,
+  nullable: true,
+  enum: [nil, 'penny', 'nickel', 'dime', 'quarter']
+)
 ```
 # Documenting a custom header parameter
 ```ruby
