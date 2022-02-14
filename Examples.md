@@ -1,3 +1,13 @@
+# Documenting a query parameter
+OAS2:
+```ruby
+parameter name: :coin, in: :query, type: :string
+```
+OAS3:
+```ruby
+parameter name: :coin, in: :query, schema: { type: string }
+```
+
 # Documenting a query parameter with a list of allowed values
 ```ruby
 parameter name: :coin, in: :query, type: :string, enum: ['penny', 'nickel', 'dime', 'quarter']
