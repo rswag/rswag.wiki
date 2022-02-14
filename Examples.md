@@ -1,8 +1,8 @@
-# Documenting a parameter with a list of allowed values
+# Documenting a query parameter with a list of allowed values
 ```ruby
 parameter name: :coin, in: :query, type: :string, enum: ['penny', 'nickel', 'dime', 'quarter']
 ```
-# Documenting a header parameter
+# Documenting a custom header parameter
 
 ```ruby
 parameter(
@@ -15,3 +15,9 @@ parameter(
   required: false,
   default: 'camel',
 )
+```
+# Documenting a response that is an array of objects
+```ruby
+schema type:  :array, items: { '$ref' => '#/definitions/profile_search' }
+```
+Credit to @heaven for the example https://github.com/rswag/rswag/issues/195#issuecomment-463977357
