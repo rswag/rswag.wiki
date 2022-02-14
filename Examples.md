@@ -22,6 +22,7 @@ parameter(
   enum: [nil, 'penny', 'nickel', 'dime', 'quarter']
 )
 ```
+Source: https://github.com/rswag/rswag/issues/221#issuecomment-557547085
 # Documenting a custom header parameter
 ```ruby
 parameter(
