@@ -31,3 +31,28 @@ parameter(
 schema type:  :array, items: { '$ref' => '#/definitions/profile_search' }
 ```
 Credit to @heaven for the example https://github.com/rswag/rswag/issues/195#issuecomment-463977357
+
+# Documenting a 5XX Error Response
+```ruby
+response '502', 'Bad Gateway' do
+  let(:Authorization) { external_api_token }
+
+  schema(
+    type: :object,
+    properties: {
+      status: { type: :string, enum: ['502'] },
+      message: { type: :string, enum: ['Bad Gateway'] },
+      description: { type: :string },
+    },
+  )
+
+  before do |example|
+    allow_any_instance_of(ExampleController).to receive(:create).and_raise BadGateway
+    suppress(BadGateway) { submit_request(example.metadata) }
+  end
+
+  it 'returns an appropriate error description JSON' do |example|
+    assert_response_matches_metadata(example.metadata)
+  end
+end
+```
