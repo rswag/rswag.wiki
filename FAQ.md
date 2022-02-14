@@ -91,3 +91,8 @@ context "with unrecognized sort param" do
   end
 end
 ```
+
+## Why isn't RSwag validating my submitted parameters?
+Rswag does not validate submitted request parameters by design. In order to test "unhappy paths" like `400: Bad Request` or `422: Unprocessable Entity` responses, RSwag users need to be able to submit invalid requests.
+
+On top of that, RSwag validating request parameters would not be helpful in most cases. The parameters going through RSwag are only in your tests. If RSwag was validating them before sending them, then it would be one piece of test code checking another piece of test code and nothing would reach your application.
