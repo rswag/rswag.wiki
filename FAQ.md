@@ -18,6 +18,24 @@ schema(
 )
 ```
 
+## The response has additional properties but the spec is still passing. Why?
+By default any extra properties are ignored. To make the spec fail if any additional properties are detected in the schema us the `additionalProperties: false` parameter.
+
+```diff
+schema(
+  name: :body,
+  in: :body,
+  type: :object,
+  properties: {
+    foo: { type: :string },
+    bar: { type: :string },
+    baz: { type: :string },
+  },
++ additionalProperties: false
+)
+```
+
+
 ## How can I document a response without testing it?
 
 You can use `xit` instead of run_test!
