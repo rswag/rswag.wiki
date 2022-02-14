@@ -29,3 +29,29 @@ parameter name: 'widget', in: :query, type: :array, style: :form, explode: true,
 # /?widget[]=foo&widget[]=bar
 ```
 For more information & different serialization styles see https://swagger.io/docs/specification/serialization/
+
+## How to send parameter outside of the RSwag schema in the RSpec test?
+There's currently no built-in way to do this, but the following workaround has been found by @wscourge
+
+Source: https://github.com/rswag/rswag/issues/356#issuecomment-692473556
+```ruby
+
+context "with unrecognized sort param" do
+  before do |example|
+    example.metadata[:example_group][:operation][:parameters] += [{
+      name: "sort[direction]",
+      in: :query,
+      type: :string,
+      required: false
+    }]
+  end
+
+  let(:"sort[direction]") { "asc" }
+
+  run_test! do |respone|
+    expect(json_response["errors"]).to contain_exactly(
+    # my serialized response error
+    )
+  end
+end
+```
