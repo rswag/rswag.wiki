@@ -1,5 +1,23 @@
 # Frequently Asked Questions
 
+## The response is missing an important property but the spec is still passing. Why?
+The OpenApi specification RSwag is built on considers all properties optional by default.
+
+In order for them to be required, they must be added to a list of required properties
+```diff
+schema(
+  name: :body,
+  in: :body,
+  type: :object,
+  properties: {
+    foo: { type: :string },
+    bar: { type: :string },
+    baz: { type: :string },
+  },
++ required: [:foo, :bar]
+)
+```
+
 ## How can I document a response without testing it?
 
 You can use `xit` instead of run_test!
