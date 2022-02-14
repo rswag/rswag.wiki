@@ -18,7 +18,7 @@ The `collectionFormat` keyowrd argument argument allows you to specify `:multi` 
 parameter name: :'checkboxes[]', in: :query, type: :array, collectionFormat: :multi
 # /?checkboxes[]=Value 1&checkboxes[]=Value 2
 ```
-Credit foes to @domaindrivendev in this comment: https://github.com/rswag/rswag/issues/99#issuecomment-338451217
+Credit goes to @domaindrivendev in this comment: https://github.com/rswag/rswag/issues/99#issuecomment-338451217
 For more information see https://swagger.io/docs/specification/2-0/describing-parameters/ -> "Array and Multi-Value Parameters"
 
 ### For OpenApi 3
