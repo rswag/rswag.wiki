@@ -66,3 +66,7 @@ response '502', 'Bad Gateway' do
   end
 end
 ```
+
+# Documenting an array query parameter
+
+[See Here](https://github.com/rswag/rswag/wiki/FAQ#how-can-i-submit-arrays-through-query-parameters)
