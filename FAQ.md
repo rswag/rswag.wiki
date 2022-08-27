@@ -48,7 +48,7 @@ Credit goes to @khalilgharbaoui in this comment: https://github.com/khalilgharba
 
 ## How can I submit arrays through query parameters?
 
-### For OpenApi 2:
+### For OpenApi 2
 The `collectionFormat` keyowrd argument argument allows you to specify `:multi` to allow multiple values for a query parameter.
 ```ruby
 parameter name: :'checkboxes[]', in: :query, type: :array, collectionFormat: :multi
