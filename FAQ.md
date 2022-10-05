@@ -61,8 +61,12 @@ For more information see https://swagger.io/docs/specification/2-0/describing-pa
 ### For OpenApi 3
 The `style` and `explode` keyword arguments allow you to choose how the array query parameters are serialized.
 ```ruby
-parameter name: 'widget', in: :query, type: :array, style: :form, explode: true, items: { type: string }
-# /?widget[]=foo&widget[]=bar
+parameter name: 'widget[]', in: :query, style: :form, explode: true, schema: {
+  type: :array,
+  items: { type: :string }
+}
+let('widget[]') { %w[foo bar] }
+# ?widget[]=foo&widget[]=bar
 ```
 For more information & different serialization styles see https://swagger.io/docs/specification/serialization/
 
