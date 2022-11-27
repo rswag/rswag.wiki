@@ -70,3 +70,21 @@ end
 # Documenting an array query parameter
 
 [See Here](https://github.com/rswag/rswag/wiki/FAQ#how-can-i-submit-arrays-through-query-parameters)
+
+# Using RSpec `subject` style assertions without using `run_test!`
+
+Source: https://github.com/rswag/rswag/pull/363
+
+```ruby
+RSpec.describe "API" do
+  subject(:api_request) { |example| submit_request(example.metadata) }
+  response '200', 'Okay' do
+    context 'when a valid request is made' do
+      it 'creates a new user' do |example|
+        expect { api_request }.to change(User, :count).by(1)
+        assert_response_matches_metadata(example.metadata)
+      end
+    end
+  end
+end
+```
